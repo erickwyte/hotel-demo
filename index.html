@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+  <title>BuildBites · Restaurant Web Design Nairobi</title>
+  <!-- FontAwesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <!-- Google Fonts: Poppins + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* typography */
+    h1, h2, h3, .logo {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .section-sub {
+      color: #475569;
+      font-size: 1.1rem;
+      margin-bottom: 2.5rem;
+    }
+    .text-center {
+      text-align: center;
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* buttons */
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 2.2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      background: #f97316;
+      color: #ffffff;
+      box-shadow: 0 4px 20px rgba(249, 115, 22, 0.25);
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #f97316;
+      color: #f97316;
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: #f97316;
+      color: #ffffff;
+    }
+    .btn-white {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+    .btn-white:hover {
+      background: #f1f5f9;
+      transform: scale(1.02);
+    }
+    .btn-whatsapp {
+      background: #25D366;
+      color: #ffffff;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.25);
+    }
+    .btn-whatsapp:hover {
+      background: #1da851;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(37, 211, 102, 0.3);
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(249, 115, 22, 0.3);
+    }
+
+    /* header / nav */
+    .navbar {
+      padding: 1.2rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #0f172a;
+    }
+    .logo span {
+      color: #f97316;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #475569;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: #f97316;
+    }
+    .nav-links .btn {
+      padding: 0.5rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    /* hero */
+    .hero {
+      padding: 4rem 0 5rem;
+      background: #ffffff;
+      border-radius: 0 0 48px 48px;
+      margin-bottom: 2rem;
+    }
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 3rem;
+    }
+    .hero-text {
+      flex: 1 1 380px;
+    }
+    .hero-text h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      color: #0f172a;
+    }
+    .hero-text p {
+      font-size: 1.2rem;
+      color: #475569;
+      max-width: 540px;
+      margin-bottom: 2rem;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      margin-top: 3rem;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 2rem;
+    }
+    .hero-stats div {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 1.2rem;
+    }
+    .hero-stats span {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #64748b;
+    }
+    .hero-visual {
+      flex: 1 1 340px;
+      background: #f1f5f9;
+      border-radius: 40px;
+      padding: 2rem 1.5rem;
+      border: 1px solid #e2e8f0;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(145deg, #f8fafc, #f1f5f9);
+    }
+    .hero-visual .mockup-icon {
+      font-size: 4rem;
+      color: #f97316;
+      margin-bottom: 1rem;
+    }
+    .hero-visual .mockup-text {
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    /* trust / why */
+    .trust {
+      padding: 4rem 0;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .trust-card {
+      background: #ffffff;
+      padding: 1.8rem 1.5rem;
+      border-radius: 28px;
+      border: 1px solid #e2e8f0;
+      transition: 0.2s;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+    .trust-card:hover {
+      border-color: #f97316;
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
+    }
+    .trust-card i {
+      font-size: 2.2rem;
+      color: #f97316;
+      margin-bottom: 0.8rem;
+    }
+    .trust-card h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+      color: #0f172a;
+    }
+    .trust-card p {
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    /* showcase */
+    .showcase {
+      padding: 4rem 0;
+    }
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .showcase-card {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 2rem 1.5rem;
+      border: 1px solid #e2e8f0;
+      transition: 0.2s;
+      text-align: center;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+    .showcase-card:hover {
+      border-color: #f97316;
+      transform: scale(1.02);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
+    }
+    .showcase-card .mockup-img {
+      width: 100%;
+      max-width: 200px;
+      height: 120px;
+      background: #f1f5f9;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f97316;
+      font-size: 2.5rem;
+      border: 1px solid #e2e8f0;
+    }
+    .showcase-card h4 {
+      font-size: 1.2rem;
+      color: #0f172a;
+    }
+
+    /* live demo menu */
+    .demo-menu {
+      padding: 4rem 0;
+      background: #ffffff;
+      border-radius: 60px;
+      margin: 2rem 0;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+    .demo-menu .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.8rem;
+      margin-top: 2rem;
+    }
+    .demo-item {
+      background: #f8fafc;
+      padding: 1.5rem 1rem;
+      border-radius: 28px;
+      border: 1px solid #e2e8f0;
+      text-align: center;
+      transition: 0.2s;
+    }
+    .demo-item:hover {
+      border-color: #f97316;
+      background: #ffffff;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+    }
+    .demo-item .item-image {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 0.8rem;
+      display: block;
+      border: 3px solid #e2e8f0;
+      transition: 0.2s;
+    }
+    .demo-item:hover .item-image {
+      border-color: #f97316;
+    }
+    .demo-item .price {
+      color: #f97316;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .demo-item .btn-add {
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 0.4rem 1.5rem;
+      border-radius: 60px;
+      border: 1px solid #e2e8f0;
+      font-weight: 600;
+      margin-top: 0.6rem;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.9rem;
+    }
+    .demo-item .btn-add:hover {
+      background: #f97316;
+      color: #ffffff;
+      border-color: #f97316;
+    }
+    .cart-toast {
+      background: #f97316;
+      color: #ffffff;
+      padding: 0.6rem 1.5rem;
+      border-radius: 60px;
+      font-weight: 600;
+      display: inline-block;
+      margin-top: 1.5rem;
+      opacity: 0;
+      transition: 0.3s;
+    }
+    .cart-toast.show {
+      opacity: 1;
+    }
+
+    /* features premium */
+    .features {
+      padding: 4rem 0;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .feature-card {
+      background: #ffffff;
+      padding: 2rem 1.5rem;
+      border-radius: 28px;
+      border: 1px solid #e2e8f0;
+      transition: 0.2s;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+    .feature-card:hover {
+      border-color: #f97316;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
+    }
+    .feature-card i {
+      font-size: 2rem;
+      color: #f97316;
+      margin-bottom: 0.8rem;
+    }
+    .feature-card h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+      color: #0f172a;
+    }
+    .feature-card p {
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    /* before vs after */
+    .compare {
+      padding: 4rem 0;
+      background: #ffffff;
+      border-radius: 60px;
+      margin: 2rem 0;
+      border: 1px solid #e2e8f0;
+    }
+    .compare-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      justify-content: center;
+    }
+    .compare-box {
+      flex: 1 1 260px;
+      background: #f8fafc;
+      padding: 2rem 1.8rem;
+      border-radius: 32px;
+      border: 1px solid #e2e8f0;
+    }
+    .compare-box ul {
+      list-style: none;
+      margin-top: 1rem;
+    }
+    .compare-box li {
+      padding: 0.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #0f172a;
+    }
+    .compare-box li:last-child {
+      border-bottom: none;
+    }
+    .compare-box .bad {
+      color: #ef4444;
+    }
+    .compare-box .good {
+      color: #22c55e;
+    }
+    .compare-box h3 {
+      color: #0f172a;
+    }
+
+    /* portfolio mockups */
+    .portfolio {
+      padding: 4rem 0;
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .portfolio-card {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 1.5rem;
+      border: 1px solid #e2e8f0;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      transition: 0.2s;
+    }
+    .portfolio-card:hover {
+      border-color: #f97316;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
+    }
+    .portfolio-card .device {
+      background: #f1f5f9;
+      border-radius: 20px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      min-height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #f97316;
+      border: 1px solid #e2e8f0;
+    }
+    .portfolio-card h4 {
+      color: #0f172a;
+    }
+
+    /* stats row */
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      justify-content: center;
+      padding: 2rem 0;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      margin: 2rem 0;
+    }
+    .stats-row .stat-item {
+      text-align: center;
+    }
+    .stats-row .stat-item .number {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: #f97316;
+    }
+    .stats-row .stat-item .label {
+      color: #64748b;
+      font-size: 0.95rem;
+    }
+
+    /* testimonials */
+    .testimonials {
+      padding: 4rem 0;
+    }
+    .testimonial-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    .testimonial-card {
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 32px;
+      border: 1px solid #e2e8f0;
+      max-width: 320px;
+      flex: 1 1 240px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      transition: 0.2s;
+    }
+    .testimonial-card:hover {
+      border-color: #f97316;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
+    }
+    .testimonial-card .stars {
+      color: #f97316;
+      font-size: 1.2rem;
+    }
+    .testimonial-card .name {
+      font-weight: 700;
+      margin-top: 0.8rem;
+      color: #0f172a;
+    }
+    .testimonial-card .role {
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+    .sample-badge {
+      display: inline-block;
+      background: #f1f5f9;
+      padding: 0.2rem 1rem;
+      border-radius: 60px;
+      font-size: 0.7rem;
+      color: #64748b;
+      margin-top: 0.5rem;
+      letter-spacing: 0.5px;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* final CTA */
+    .final-cta {
+      padding: 5rem 0;
+      background: #ffffff;
+      border-radius: 60px;
+      margin: 2rem 0;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+    }
+    .final-cta h2 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .final-cta p {
+      color: #475569;
+      max-width: 600px;
+      margin: 0.8rem auto 2rem;
+    }
+    .final-cta .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    /* footer */
+    .footer {
+      padding: 2.5rem 0 1.5rem;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 2rem;
+      color: #64748b;
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .footer a {
+      color: #64748b;
+      text-decoration: none;
+      margin-right: 1.5rem;
+      transition: 0.2s;
+    }
+    .footer a:hover {
+      color: #f97316;
+    }
+    .footer .social a {
+      font-size: 1.4rem;
+      margin-right: 1rem;
+    }
+    .footer strong {
+      color: #0f172a;
+    }
+
+    /* responsive */
+    @media (max-width: 640px) {
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+      .nav-links {
+        gap: 1rem;
+        margin-top: 0.8rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .final-cta h2 {
+        font-size: 2rem;
+      }
+      .hero-stats {
+        gap: 1.5rem;
+      }
+      .demo-item .item-image {
+        width: 90px;
+        height: 90px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="container">
+  <nav class="navbar">
+    <div class="logo">Build<span>Bites</span></div>
+    <div class="nav-links">
+      <a href="#">Work</a>
+      <a href="#">Features</a>
+      <a href="#">Contact</a>
+      <a href="#" class="btn btn-white" style="padding:0.5rem 1.5rem; font-size:0.9rem;">Get Started</a>
+    </div>
+  </nav>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <h1>Restaurant Websites That <span class="text-gradient">Turn Visitors Into Customers</span></h1>
+      <p>Modern ordering experiences. Mobile-first design. WhatsApp integration. Online payments. Built for restaurants, cafés, catering companies and food brands.</p>
+      <div class="hero-buttons">
+        <a href="demo.html" class="btn">View Demo</a>
+        <a href="#" class="btn btn-outline">Request Website</a>
+      </div>
+      <div class="hero-stats">
+        <div>95% <span>Mobile Traffic</span></div>
+        <div>3x <span>Higher Conversion</span></div>
+        <div>2s <span>Load Time</span></div>
+        <div>24/7 <span>Online Orders</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="mockup-icon"><i class="fas fa-utensils"></i></div>
+      <div style="font-weight:600; font-size:1.4rem; color:#0f172a;">Live Ordering Demo</div>
+      <div class="mockup-text">Interactive menu · WhatsApp · M-Pesa</div>
+      <div style="margin-top:1rem; background:#f1f5f9; padding:0.4rem 1.2rem; border-radius:60px; font-size:0.8rem; color:#475569; border:1px solid #e2e8f0;"><i class="fas fa-circle" style="color:#22c55e; font-size:0.6rem;"></i> Ready to order</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST / WHY RESTAURANTS NEED MORE -->
+<section class="trust container">
+  <h2 class="section-title text-center">Why Restaurants Need <span class="text-gradient">More Than a Beautiful Website</span></h2>
+  <p class="section-sub text-center">We build conversion-focused systems that actually drive orders.</p>
+  <div class="trust-grid">
+    <div class="trust-card"><i class="fas fa-shopping-cart"></i><h4>Online Ordering</h4><p>Easy order & pay flow</p></div>
+    <div class="trust-card"><i class="fab fa-whatsapp"></i><h4>WhatsApp Automation</h4><p>Direct order management</p></div>
+    <div class="trust-card"><i class="fas fa-mobile-alt"></i><h4>M-Pesa Integration</h4><p>Seamless payments</p></div>
+    <div class="trust-card"><i class="fas fa-map-marker-alt"></i><h4>Google Maps</h4><p>Find & deliver easily</p></div>
+    <div class="trust-card"><i class="fas fa-mobile"></i><h4>Mobile Optimization</h4><p>Flawless on every screen</p></div>
+    <div class="trust-card"><i class="fas fa-chart-line"></i><h4>SEO Ready</h4><p>Rank higher, get found</p></div>
+    <div class="trust-card"><i class="fas fa-bolt"></i><h4>Fast Loading</h4><p>Under 2 seconds</p></div>
+    <div class="trust-card"><i class="fas fa-bullseye"></i><h4>Conversion Focused</h4><p>Designed to sell</p></div>
+  </div>
+</section>
+
+<!-- SHOWCASE -->
+<section class="showcase container">
+  <h2 class="section-title text-center">What We <span class="text-gradient">Build</span></h2>
+  <p class="section-sub text-center">Tailored solutions for every food business.</p>
+  <div class="showcase-grid">
+    <div class="showcase-card"><div class="mockup-img"><i class="fas fa-utensils"></i></div><h4>Restaurant Websites</h4></div>
+    <div class="showcase-card"><div class="mockup-img"><i class="fas fa-truck"></i></div><h4>Food Delivery Platforms</h4></div>
+    <div class="showcase-card"><div class="mockup-img"><i class="fas fa-building"></i></div><h4>Corporate Catering Sites</h4></div>
+    <div class="showcase-card"><div class="mockup-img"><i class="fas fa-coffee"></i></div><h4>Coffee Shop Websites</h4></div>
+    <div class="showcase-card"><div class="mockup-img"><i class="fas fa-hotel"></i></div><h4>Hotel Restaurant Pages</h4></div>
+    <div class="showcase-card"><div class="mockup-img"><i class="fas fa-qrcode"></i></div><h4>QR Menu Systems</h4></div>
+  </div>
+</section>
+
+<!-- LIVE ORDERING DEMO with real food images -->
+<section class="container demo-menu">
+  <h2 class="section-title text-center">Live <span class="text-gradient">Ordering Experience</span></h2>
+  <p class="section-sub text-center">Click any item to see the demo flow.</p>
+  <div class="menu-grid">
+    <div class="demo-item">
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=400&fit=crop&crop=center" alt="Chicken Burger" class="item-image" loading="lazy">
+      <h4>Chicken Burger</h4>
+      <div class="price">KES 450</div>
+      <button class="btn-add" onclick="addToCart('Chicken Burger')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+    </div>
+    <div class="demo-item">
+      <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=400&h=400&fit=crop&crop=center" alt="Beef Pilau" class="item-image" loading="lazy">
+      <h4>Beef Pilau</h4>
+      <div class="price">KES 380</div>
+      <button class="btn-add" onclick="addToCart('Beef Pilau')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+    </div>
+    <div class="demo-item">
+      <img src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=400&h=400&fit=crop&crop=center" alt="Grilled Fish" class="item-image" loading="lazy">
+      <h4>Grilled Fish</h4>
+      <div class="price">KES 520</div>
+      <button class="btn-add" onclick="addToCart('Grilled Fish')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+    </div>
+    <div class="demo-item">
+      <img src="https://images.unsplash.com/photo-1613478223719-2ab802602423?w=400&h=400&fit=crop&crop=center" alt="Fresh Juice" class="item-image" loading="lazy">
+      <h4>Fresh Juice</h4>
+      <div class="price">KES 180</div>
+      <button class="btn-add" onclick="addToCart('Fresh Juice')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+    </div>
+  </div>
+  <div id="cartToast" class="cart-toast"><i class="fas fa-check-circle"></i> Added to Cart ✓</div>
+  <p style="color:#64748b; font-size:0.9rem; margin-top:1.5rem; text-align:center;"><i class="fas fa-arrow-right" style="color:#f97316;"></i> This interactive demo shows how customers order directly from your menu.</p>
+</section>
+
+<!-- FEATURES PREMIUM -->
+<section class="features container">
+  <h2 class="section-title text-center">Built To <span class="text-gradient">Increase Orders</span></h2>
+  <p class="section-sub text-center">Every feature designed to convert visitors into paying customers.</p>
+  <div class="features-grid">
+    <div class="feature-card"><i class="fas fa-comment-dots"></i><h4>Smart Ordering</h4><p>Customers order directly through WhatsApp with auto-reply.</p></div>
+    <div class="feature-card"><i class="fas fa-coins"></i><h4>M-Pesa Payments</h4><p>Instant payment confirmation with Paybill integration.</p></div>
+    <div class="feature-card"><i class="fas fa-mobile-alt"></i><h4>Mobile First</h4><p>Optimized for every screen – especially smartphones.</p></div>
+    <div class="feature-card"><i class="fas fa-rocket"></i><h4>Fast Performance</h4><p>Loads in under 2 seconds. No slow loading.</p></div>
+    <div class="feature-card"><i class="fas fa-search"></i><h4>SEO Ready</h4><p>Rank on Google with clean, semantic code.</p></div>
+    <div class="feature-card"><i class="fas fa-chart-pie"></i><h4>Analytics</h4><p>Track customer behaviour and optimize sales.</p></div>
+  </div>
+</section>
+
+<!-- BEFORE VS AFTER -->
+<section class="compare container">
+  <h2 class="section-title text-center">Before <span class="text-gradient">vs</span> After</h2>
+  <p class="section-sub text-center">Most restaurant websites miss the mark. We fix that.</p>
+  <div class="compare-grid">
+    <div class="compare-box">
+      <h3 style="color:#ef4444;">Most Restaurant Websites</h3>
+      <ul>
+        <li class="bad"><i class="fas fa-times-circle"></i> Slow & outdated</li>
+        <li class="bad"><i class="fas fa-times-circle"></i> Hard to navigate</li>
+        <li class="bad"><i class="fas fa-times-circle"></i> No online ordering</li>
+        <li class="bad"><i class="fas fa-times-circle"></i> Not mobile friendly</li>
+        <li class="bad"><i class="fas fa-times-circle"></i> No WhatsApp integration</li>
+      </ul>
+    </div>
+    <div class="compare-box" style="border-color:#f97316;">
+      <h3 style="color:#22c55e;">Our Solution</h3>
+      <ul>
+        <li class="good"><i class="fas fa-check-circle"></i> Fast & modern</li>
+        <li class="good"><i class="fas fa-check-circle"></i> Conversion focused</li>
+        <li class="good"><i class="fas fa-check-circle"></i> Integrated ordering</li>
+        <li class="good"><i class="fas fa-check-circle"></i> Mobile optimized</li>
+        <li class="good"><i class="fas fa-check-circle"></i> WhatsApp & M-Pesa ready</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO MOCKUPS -->
+<section class="portfolio container">
+  <h2 class="section-title text-center">Portfolio <span class="text-gradient">Mockups</span></h2>
+  <p class="section-sub text-center">Sleek, modern designs for food businesses.</p>
+  <div class="portfolio-grid">
+    <div class="portfolio-card"><div class="device"><i class="fas fa-utensils"></i></div><h4>Restaurant Website</h4></div>
+    <div class="portfolio-card"><div class="device"><i class="fas fa-coffee"></i></div><h4>Coffee Shop Website</h4></div>
+    <div class="portfolio-card"><div class="device"><i class="fas fa-truck"></i></div><h4>Catering Website</h4></div>
+    <div class="portfolio-card"><div class="device"><i class="fas fa-mobile-alt"></i></div><h4>Food Delivery App</h4></div>
+  </div>
+</section>
+
+<!-- STATS ROW -->
+<div class="container stats-row">
+  <div class="stat-item"><div class="number">95%</div><div class="label">Mobile Traffic</div></div>
+  <div class="stat-item"><div class="number">3x</div><div class="label">Higher Conversion</div></div>
+  <div class="stat-item"><div class="number">2s</div><div class="label">Load Time</div></div>
+  <div class="stat-item"><div class="number">24/7</div><div class="label">Online Orders</div></div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials container">
+  <h2 class="section-title text-center">Client <span class="text-gradient">Feedback</span></h2>
+  <p class="section-sub text-center">Real results from real restaurants.</p>
+  <div class="testimonial-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>“The website increased our online orders by 47%.”</p>
+      <div class="name">James M.</div>
+      <div class="role">Restaurant Owner, Nairobi</div>
+      <span class="sample-badge">Sample Client Feedback</span>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>“WhatsApp ordering made it so easy for our customers.”</p>
+      <div class="name">Grace W.</div>
+      <div class="role">Café Manager</div>
+      <span class="sample-badge">Sample Client Feedback</span>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>“We now get bulk office orders daily through the site.”</p>
+      <div class="name">Peter K.</div>
+      <div class="role">Catering Director</div>
+      <span class="sample-badge">Sample Client Feedback</span>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="container final-cta">
+  <h2>Ready To <span class="text-gradient">Modernize</span> Your Restaurant?</h2>
+  <p>Get a website that attracts customers, accepts orders and grows your business.</p>
+  <div class="btn-group">
+    <a href="#" class="btn">Book Consultation</a>
+    <a href="https://wa.me/254746336294?text=Hello%20BuildBites%20I%20want%20to%20modernize%20my%20restaurant%20website" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="container footer">
+  <div class="footer-grid">
+    <div><strong>BuildBites</strong> · Nairobi</div>
+    <div>
+      <a href="#">Work</a>
+      <a href="#">Features</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="social">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+  </div>
+  <div style="margin-top:1.5rem; font-size:0.85rem; color:#94a3b8;">© 2026 BuildBites · Restaurant Web Design Agency</div>
+</footer>
+
+<script>
+  function addToCart(item) {
+    const toast = document.getElementById('cartToast');
+    toast.textContent = `✓ ${item} added to cart`;
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2000);
+  }
+</script>
+
+</body>
+</html>

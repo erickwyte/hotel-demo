@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serenity Grand Hotel | Nairobi</title>
+  <!-- Font Awesome & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1e1e2a;
+      background: #faf8f6;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ----- BUTTONS ----- */
+    .btn-primary {
+      background: #c9a87c;
+      color: #fff;
+      padding: 12px 32px;
+      border: none;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      transition: 0.3s ease;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(201, 168, 124, 0.3);
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: #b89266;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(201, 168, 124, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #c9a87c;
+      color: #c9a87c;
+      padding: 10px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: 0.3s ease;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .btn-outline:hover {
+      background: #c9a87c;
+      color: #fff;
+    }
+
+    /* ----- HEADER / NAV ----- */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 999;
+      padding: 18px 0;
+      transition: 0.3s ease;
+      background: transparent;
+    }
+
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      padding: 12px 0;
+    }
+
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 1px;
+      transition: 0.3s;
+    }
+
+    .navbar.scrolled .logo {
+      color: #1e1e2a;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: 0.2s;
+      position: relative;
+    }
+
+    .navbar.scrolled .nav-links a {
+      color: #1e1e2a;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #c9a87c;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 28px;
+      height: 3px;
+      background: #fff;
+      border-radius: 4px;
+      transition: 0.3s;
+    }
+
+    .navbar.scrolled .hamburger span {
+      background: #1e1e2a;
+    }
+
+    /* ----- HERO ----- */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, rgba(20, 18, 20, 0.6), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      padding-top: 80px;
+      color: #fff;
+    }
+
+    .hero-content h1 {
+      font-size: 4.2rem;
+      line-height: 1.1;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .hero-content .tagline {
+      font-size: 1.3rem;
+      font-weight: 300;
+      margin-bottom: 32px;
+      opacity: 0.9;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .quick-booking {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      padding: 28px 32px;
+      border-radius: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 18px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .quick-booking .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .quick-booking label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.8;
+    }
+
+    .quick-booking input, 
+    .quick-booking select {
+      padding: 10px 14px;
+      border-radius: 30px;
+      border: none;
+      background: rgba(255,255,255,0.9);
+      font-size: 0.9rem;
+      min-width: 140px;
+      color: #1e1e2a;
+    }
+
+    .quick-booking .btn-primary {
+      padding: 12px 36px;
+      background: #c9a87c;
+    }
+
+    /* ----- sections common ----- */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      font-size: 2.8rem;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .section-sub {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 48px;
+      color: #555;
+    }
+
+    /* about */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 32px;
+    }
+
+    .stat-item {
+      background: #fff;
+      padding: 20px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.03);
+    }
+
+    .stat-item i {
+      font-size: 2rem;
+      color: #c9a87c;
+      margin-bottom: 8px;
+    }
+
+    /* rooms */
+    .room-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .room-card {
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+      transition: 0.3s;
+    }
+
+    .room-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    .room-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .room-card .body {
+      padding: 24px;
+    }
+
+    .room-card .price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #c9a87c;
+    }
+
+    .room-card .features {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+      font-size: 0.9rem;
+    }
+
+    /* services */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 24px;
+    }
+
+    .service-item {
+      background: #fff;
+      padding: 28px 16px;
+      border-radius: 20px;
+      text-align: center;
+      transition: 0.2s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+
+    .service-item i {
+      font-size: 2.4rem;
+      color: #c9a87c;
+      margin-bottom: 12px;
+    }
+
+    /* menu */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+    }
+
+    .menu-category h4 {
+      border-bottom: 2px solid #c9a87c;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px dashed #ddd;
+    }
+
+    /* facilities */
+    .facility-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+    }
+
+    .facility-item {
+      background: #fff;
+      padding: 20px;
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    /* gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 16px;
+      transition: 0.3s;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.02);
+    }
+
+    /* testimonials */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: #fff;
+      padding: 24px;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.03);
+    }
+
+    .stars {
+      color: #f5b342;
+      margin: 8px 0;
+    }
+
+    /* contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 16px;
+      border: 1px solid #ddd;
+      border-radius: 40px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .contact-form textarea {
+      border-radius: 24px;
+      min-height: 120px;
+    }
+
+    /* footer */
+    .footer {
+      background: #12121a;
+      color: #ccc;
+      padding: 60px 0 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer a {
+      color: #ccc;
+      text-decoration: none;
+    }
+
+    .footer input {
+      padding: 12px 16px;
+      border-radius: 40px;
+      border: none;
+      width: 100%;
+      max-width: 240px;
+    }
+
+    /* whatsapp */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #25D366;
+      color: #fff;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+      z-index: 999;
+      transition: 0.2s;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.08);
+    }
+
+    /* mobile */
+    @media (max-width: 992px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background: rgba(255,255,255,0.98);
+        padding: 20px;
+        border-radius: 20px;
+        width: 100%;
+        margin-top: 12px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .hero-content h1 { font-size: 2.6rem; }
+      .quick-booking { flex-direction: column; align-items: stretch; }
+      .quick-booking input, .quick-booking select { min-width: 100%; }
+      .stats { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* animations */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="logo">Serenity Grand</div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#" class="btn-primary" style="padding:8px 24px;">Book Now</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Serenity Grand Hotel</h1>
+        <p class="tagline">Experience Comfort, Luxury & Exceptional Hospitality</p>
+        <div class="hero-buttons">
+          <a href="#" class="btn-primary">Book Now</a>
+          <a href="#rooms" class="btn-outline" style="border-color:#fff;color:#fff;">View Rooms</a>
+        </div>
+        <div class="quick-booking">
+          <div class="field"><label>Check-in</label><input type="date" value="2026-06-25" /></div>
+          <div class="field"><label>Check-out</label><input type="date" value="2026-06-28" /></div>
+          <div class="field"><label>Guests</label><select><option>1</option><option selected>2</option><option>3</option><option>4+</option></select></div>
+          <button class="btn-primary">Search Availability</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="container fade-up">
+    <h2 class="section-title">About Serenity Grand</h2>
+    <p class="section-sub">Where Nairobi’s pulse meets timeless elegance — a retreat for discerning travelers.</p>
+    <div class="about-grid">
+      <div>
+        <p style="font-size:1.1rem;margin-bottom:20px;">Since 2012, Serenity Grand has been the cornerstone of luxury hospitality in Nairobi. Our mission is to craft unforgettable stays with warmth, precision, and Kenyan pride.</p>
+        <p>Why guests choose us: impeccable service, world-class amenities, and a location that places you at the heart of the city’s energy.</p>
+        <div class="stats">
+          <div class="stat-item"><i class="fas fa-bed"></i><div><strong>100+</strong><br>Rooms</div></div>
+          <div class="stat-item"><i class="fas fa-concierge-bell"></i><div><strong>24/7</strong><br>Service</div></div>
+          <div class="stat-item"><i class="fas fa-wifi"></i><div><strong>Free</strong><br>WiFi</div></div>
+          <div class="stat-item"><i class="fas fa-star"></i><div><strong>5-Star</strong><br>Experience</div></div>
+        </div>
+      </div>
+      <div><img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600&q=80" alt="hotel lobby" style="width:100%;border-radius:24px;" /></div>
+    </div>
+  </section>
+
+  <!-- ROOMS -->
+  <section id="rooms" style="background:#f3f0eb;" class="fade-up">
+    <div class="container">
+      <h2 class="section-title">Luxury Suites & Rooms</h2>
+      <p class="section-sub">Elegant spaces designed for rest, work, and celebration.</p>
+      <div class="room-grid">
+        <div class="room-card"><img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=400&q=80" alt="Standard"/><div class="body"><h3>Standard Room</h3><div class="price">$180<span style="font-size:0.9rem;font-weight:400;">/night</span></div><div class="features"><i class="fas fa-user"></i> 2 guests <i class="fas fa-wifi"></i> WiFi</div><a href="#" class="btn-primary" style="padding:8px 24px;">Book Now</a></div></div>
+        <div class="room-card"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=400&q=80" alt="Deluxe"/><div class="body"><h3>Deluxe Room</h3><div class="price">$280<span style="font-size:0.9rem;font-weight:400;">/night</span></div><div class="features"><i class="fas fa-user"></i> 3 guests <i class="fas fa-tv"></i> Smart TV</div><a href="#" class="btn-primary" style="padding:8px 24px;">Book Now</a></div></div>
+        <div class="room-card"><img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=400&q=80" alt="Executive"/><div class="body"><h3>Executive Suite</h3><div class="price">$420<span style="font-size:0.9rem;font-weight:400;">/night</span></div><div class="features"><i class="fas fa-user"></i> 4 guests <i class="fas fa-coffee"></i> Lounge access</div><a href="#" class="btn-primary" style="padding:8px 24px;">Book Now</a></div></div>
+        <div class="room-card"><img src="https://images.unsplash.com/photo-1591088398332-8a7791972843?w=400&q=80" alt="Presidential"/><div class="body"><h3>Presidential Suite</h3><div class="price">$750<span style="font-size:0.9rem;font-weight:400;">/night</span></div><div class="features"><i class="fas fa-user"></i> 6 guests <i class="fas fa-jacuzzi"></i> Jacuzzi</div><a href="#" class="btn-primary" style="padding:8px 24px;">Book Now</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="container fade-up">
+    <h2 class="section-title">Unrivaled Services</h2>
+    <p class="section-sub">Every detail crafted for your comfort and delight.</p>
+    <div class="service-grid">
+      <div class="service-item"><i class="fas fa-bed"></i><h4>Luxury Accommodation</h4></div>
+      <div class="service-item"><i class="fas fa-utensils"></i><h4>Restaurant</h4></div>
+      <div class="service-item"><i class="fas fa-swimmer"></i><h4>Swimming Pool</h4></div>
+      <div class="service-item"><i class="fas fa-chalkboard"></i><h4>Conference</h4></div>
+      <div class="service-item"><i class="fas fa-shuttle-van"></i><h4>Airport Transfers</h4></div>
+      <div class="service-item"><i class="fas fa-spa"></i><h4>Spa & Wellness</h4></div>
+      <div class="service-item"><i class="fas fa-tshirt"></i><h4>Laundry</h4></div>
+      <div class="service-item"><i class="fas fa-wifi"></i><h4>High-Speed WiFi</h4></div>
+      <div class="service-item"><i class="fas fa-parking"></i><h4>Secure Parking</h4></div>
+      <div class="service-item"><i class="fas fa-concierge-bell"></i><h4>Room Service</h4></div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section style="background:#f3f0eb;" class="fade-up">
+    <div class="container">
+      <h2 class="section-title">Culinary Excellence</h2>
+      <p class="section-sub">From sunrise to sunset, a journey of flavors.</p>
+      <div class="menu-grid">
+        <div class="menu-category"><h4>Breakfast</h4><div class="menu-item"><span>English Breakfast</span><span>$18</span></div><div class="menu-item"><span>Pancakes</span><span>$14</span></div><div class="menu-item"><span>Omelets</span><span>$12</span></div><div class="menu-item"><span>Fresh Juice</span><span>$8</span></div></div>
+        <div class="menu-category"><h4>Lunch</h4><div class="menu-item"><span>Grilled Chicken</span><span>$22</span></div><div class="menu-item"><span>Beef Steak</span><span>$28</span></div><div class="menu-item"><span>Fish Fillet</span><span>$24</span></div><div class="menu-item"><span>Vegetable Rice</span><span>$16</span></div></div>
+        <div class="menu-category"><h4>Dinner</h4><div class="menu-item"><span>BBQ Platter</span><span>$34</span></div><div class="menu-item"><span>Seafood Special</span><span>$38</span></div><div class="menu-item"><span>Pasta</span><span>$20</span></div><div class="menu-item"><span>Chef's Special</span><span>$42</span></div></div>
+        <div class="menu-category"><h4>Drinks</h4><div class="menu-item"><span>Coffee</span><span>$6</span></div><div class="menu-item"><span>Tea</span><span>$5</span></div><div class="menu-item"><span>Fresh Juices</span><span>$9</span></div><div class="menu-item"><span>Cocktails</span><span>$14</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACILITIES -->
+  <section id="facilities" class="container fade-up">
+    <h2 class="section-title">Facilities</h2>
+    <div class="facility-grid">
+      <div class="facility-item"><i class="fas fa-swimmer fa-2x" style="color:#c9a87c;"></i><h4>Pool</h4></div>
+      <div class="facility-item"><i class="fas fa-dumbbell fa-2x" style="color:#c9a87c;"></i><h4>Gym</h4></div>
+      <div class="facility-item"><i class="fas fa-spa fa-2x" style="color:#c9a87c;"></i><h4>Spa</h4></div>
+      <div class="facility-item"><i class="fas fa-briefcase fa-2x" style="color:#c9a87c;"></i><h4>Business Center</h4></div>
+      <div class="facility-item"><i class="fas fa-users fa-2x" style="color:#c9a87c;"></i><h4>Conference</h4></div>
+      <div class="facility-item"><i class="fas fa-cocktail fa-2x" style="color:#c9a87c;"></i><h4>Rooftop Lounge</h4></div>
+      <div class="facility-item"><i class="fas fa-tree fa-2x" style="color:#c9a87c;"></i><h4>Garden</h4></div>
+      <div class="facility-item"><i class="fas fa-child fa-2x" style="color:#c9a87c;"></i><h4>Play Area</h4></div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section style="background:#f3f0eb;" class="fade-up">
+    <div class="container">
+      <h2 class="section-title">Gallery</h2>
+      <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&q=80" alt="exterior"/>
+        <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=400&q=80" alt="reception"/>
+        <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=400&q=80" alt="room"/>
+        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400&q=80" alt="restaurant"/>
+        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=400&q=80" alt="conference"/>
+        <img src="https://images.unsplash.com/photo-1571896349842-33c89424ffe2?w=400&q=80" alt="pool"/>
+        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=400&q=80" alt="spa"/>
+        <img src="https://images.unsplash.com/photo-1584132967330-3e3e9f5f0e9e?w=400&q=80" alt="gardens"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="container fade-up">
+    <h2 class="section-title">Guest Stories</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"An oasis in Nairobi. Impeccable service."</p><h4>— A. Mwangi</h4></div>
+      <div class="testimonial-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"The presidential suite is breathtaking."</p><h4>— J. Smith</h4></div>
+      <div class="testimonial-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"World-class cuisine and warm staff."</p><h4>— L. Kiprop</h4></div>
+      <div class="testimonial-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div><p>"Perfect for business and leisure."</p><h4>— R. Patel</h4></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="background:#f3f0eb;" class="fade-up">
+    <div class="container">
+      <h2 class="section-title">Contact Us</h2>
+      <div class="contact-grid">
+        <div>
+          <p><i class="fas fa-map-pin" style="color:#c9a87c;"></i> Nairobi CBD, Kenya</p>
+          <p><i class="fas fa-plane"></i> 15 min from JKIA Airport</p>
+          <p><i class="fas fa-phone"></i> +254 700 123 456</p>
+          <p><i class="fab fa-whatsapp"></i> +254 700 123 456</p>
+          <p><i class="fas fa-envelope"></i> reservations@serenitygrand.ke</p>
+          <div style="margin:20px 0;"><iframe width="100%" height="200" style="border:0;border-radius:20px;" src="https://maps.google.com/maps?q=Nairobi%20CBD&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen></iframe></div>
+          <a href="#" class="btn-primary">Get Directions</a>
+        </div>
+        <div class="contact-form">
+          <input type="text" placeholder="Full Name" />
+          <input type="email" placeholder="Email" />
+          <textarea placeholder="Message"></textarea>
+          <button class="btn-primary">Send Message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><h4 style="color:#fff;">Serenity Grand</h4><p>Luxury in the heart of Nairobi since 2012.</p></div>
+        <div><h4 style="color:#fff;">Quick Links</h4><a href="#rooms">Rooms</a><br/><a href="#services">Services</a><br/><a href="#contact">Contact</a></div>
+        <div><h4 style="color:#fff;">Services</h4><a href="#">Spa</a><br/><a href="#">Dining</a><br/><a href="#">Conferences</a></div>
+        <div><h4 style="color:#fff;">Newsletter</h4><input type="email" placeholder="Your email" /><button class="btn-primary" style="margin-top:8px;">Subscribe</button></div>
+      </div>
+      <p style="text-align:center;border-top:1px solid #333;padding-top:20px;">© 2026 Serenity Grand Hotel. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOAT -->
+  <a href="#" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+
+  <script>
+    // NAVBAR SCROLL
+    window.addEventListener('scroll', function() {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 80) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    });
+
+    // HAMBURGER
+    document.getElementById('hamburger').addEventListener('click', function() {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // FADE-UP ON SCROLL (Intersection Observer)
+    const fadeElements = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+    fadeElements.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
